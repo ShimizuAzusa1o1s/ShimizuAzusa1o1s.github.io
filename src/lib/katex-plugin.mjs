@@ -15,9 +15,26 @@ function renderMath(source, displayMode) {
     return { raw: html, mdxExpressions: false };
 }
 
-/** @type {import("satteri").MdastPluginDefinition} */
-export const katexPlugin = {
-    name: "katex",
-    math: (node) => renderMath(node.value, true),
-    inlineMath: (node) => renderMath(node.value, false),
-};
+/**
+ * Create the KaTeX plugin for one document.
+ *
+ * The parser reads `$$ ... $$` inside a paragraph as inline math. Notes copied from
+ * CSES use that form for display formulas, so a `$$` delimiter selects display mode
+ * in both places. The factory receives the source, which holds the delimiters.
+ *
+ * @param {import("satteri").PluginFactoryContext} context - The compile context.
+ * @returns {import("satteri").MdastPluginDefinition} The plugin.
+ */
+export function katexPlugin({ source }) {
+    return {
+        name: "katex",
+        // Positions give the source offset of each node, so the delimiter is readable.
+        options: { position: true },
+        math: (node) => renderMath(node.value, true),
+        inlineMath: (node) => {
+            const start = node.position?.start.offset;
+            const isDisplay = start !== undefined && source.startsWith("$$", start);
+            return renderMath(node.value, isDisplay);
+        },
+    };
+}
