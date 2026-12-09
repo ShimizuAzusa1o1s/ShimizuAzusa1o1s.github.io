@@ -1,5 +1,5 @@
 ---
-title: KMP string search
+title: KMP String Search
 description: Find every match of a pattern in linear time with the prefix function.
 date: 2026-12-01
 tags: [algorithms, strings]

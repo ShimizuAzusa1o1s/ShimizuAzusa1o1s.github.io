@@ -1,5 +1,5 @@
 ---
-title: Git worktrees for parallel branches
+title: Git Worktrees for Parallel Branches
 description: Check out two branches at once without a second clone.
 date: 2026-11-20
 tags: [git, tools]

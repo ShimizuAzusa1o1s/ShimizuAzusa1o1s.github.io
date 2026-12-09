@@ -1,5 +1,5 @@
 ---
-title: 6 Nimmt! AI agent
+title: 6 Nimmt! AI Agent
 summary: A pure-Python agent for a four-player card game, with a 1-second inference limit.
 date: 2026-06-30
 stack: [Python, C, Monte Carlo, MLP]
@@ -7,6 +7,9 @@ featured: true
 ---
 
 Final project for Foundations of Artificial Intelligence, Feb 2026 – Jun 2026.
+
+This page is a short summary for now. I plan to refine the project and write the full
+design in 2027.
 
 ## Task
 
