@@ -1,7 +1,9 @@
-// Content collections: notes and projects are Markdown files, experience is one YAML list.
+// Content collections: notes and projects are Markdown files, experience is one YAML
+// list, and CSES notes come from a separate folder.
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { csesLoader } from "./lib/cses-loader";
 
 const notes = defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
@@ -44,4 +46,18 @@ const experience = defineCollection({
     }),
 });
 
-export const collections = { notes, projects, experience };
+// CI checks out the CSES repository into ./cses and sets CSES_DIR. Locally the CSES
+// folder sits next to the site, so the default is ../cses.
+const cses = defineCollection({
+    loader: csesLoader(process.env.CSES_DIR ?? "../cses"),
+    schema: z.object({
+        title: z.string(),
+        taskId: z.number().int().optional(),
+        category: z.string(),
+        order: z.number(),
+        language: z.string(),
+        hasNotes: z.boolean(),
+    }),
+});
+
+export const collections = { notes, projects, experience, cses };

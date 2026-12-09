@@ -21,6 +21,33 @@ export async function getProjects(): Promise<CollectionEntry<"projects">[]> {
     return projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+export interface CsesCategory {
+    readonly name: string;
+    readonly notes: readonly CollectionEntry<"cses">[];
+}
+
+/**
+ * Return the CSES notes in CSES list order, grouped by category.
+ */
+export async function getCsesCategories(): Promise<CsesCategory[]> {
+    const notes = await getCollection("cses");
+    notes.sort((a, b) => a.data.order - b.data.order);
+    const groups = new Map<string, CollectionEntry<"cses">[]>();
+    for (const note of notes) {
+        const group = groups.get(note.data.category) ?? [];
+        group.push(note);
+        groups.set(note.data.category, group);
+    }
+    return [...groups].map(([name, entries]) => ({ name, notes: entries }));
+}
+
+/**
+ * Return the URL of a task on the CSES website.
+ */
+export function csesTaskUrl(taskId: number): string {
+    return `https://cses.fi/problemset/task/${taskId}`;
+}
+
 /**
  * Count the notes for each tag, sorted by tag name.
  */

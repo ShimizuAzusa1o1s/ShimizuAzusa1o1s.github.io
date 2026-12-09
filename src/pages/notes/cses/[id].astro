@@ -1,0 +1,39 @@
+---
+// Detail page for one CSES problem: statement, optional approach, and solution.
+import type { GetStaticPaths } from "astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import ProseLayout from "../../../layouts/ProseLayout.astro";
+import { csesTaskUrl } from "../../../lib/content";
+
+export const getStaticPaths = (async () => {
+    const notes = await getCollection("cses");
+    return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+    note: CollectionEntry<"cses">;
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const { title, category, taskId, language } = note.data;
+---
+
+<ProseLayout
+    title={title}
+    description={`CSES ${category}. Solution in ${language}.`}
+    backHref="/notes/cses/"
+    backLabel="CSES Problem Set"
+>
+    <p slot="meta" class="small muted">
+        {
+            taskId !== undefined && (
+                <span>
+                    Task <a href={csesTaskUrl(taskId)}>{taskId}</a> on CSES ·{" "}
+                </span>
+            )
+        }
+        Solution in {language}
+    </p>
+    <Content />
+</ProseLayout>

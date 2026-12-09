@@ -1,9 +1,12 @@
 # Build the Astro site and deploy it to GitHub Pages on each push to main.
+# A push to the CSES repository also triggers a deploy through repository_dispatch.
 name: Deploy to GitHub Pages
 
 on:
     push:
         branches: [main]
+    repository_dispatch:
+        types: [cses-updated]
     workflow_dispatch:
 
 permissions:
@@ -21,6 +24,11 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
+            # The CSES notes live in their own public repository.
+            - uses: actions/checkout@v4
+              with:
+                  repository: ShimizuAzusa1o1s/cses
+                  path: cses
             - uses: actions/setup-node@v4
               with:
                   # Astro 7 needs Node >= 22.23.4, so CI uses the same pinned version.
@@ -28,6 +36,8 @@ jobs:
                   cache: npm
             - run: npm ci
             - run: npm run build
+              env:
+                  CSES_DIR: cses
             - uses: actions/upload-pages-artifact@v3
               with:
                   path: dist
