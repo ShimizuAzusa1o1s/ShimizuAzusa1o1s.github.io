@@ -1,0 +1,52 @@
+# Experience entries, copied from ~/workspace/miscellaneous/cv/cv.tex.
+# Dates use "YYYY-MM", so they sort as strings. Leave out `end` for a current position.
+# `period` replaces the date range on the page, for entries such as a future admission.
+
+- id: ntu-ms
+  kind: education
+  role: M.S. in Computer Science and Information Engineering
+  organization: National Taiwan University
+  start: "2027-09"
+  period: Admitted · starts Sep 2027
+  location: Taipei, Taiwan
+
+- id: ntu-bs
+  kind: education
+  role: B.S. in Computer Science and Information Engineering
+  organization: National Taiwan University
+  start: "2023-09"
+  end: "2027-06 (expected)"
+  location: Taipei, Taiwan
+  highlights:
+      - Transferred from the Department of Information Management in 2025.
+      - "GPA: 4.08 / 4.30"
+      - "Relevant coursework: Machine Learning (graduate level), Foundations of Artificial
+        Intelligence, Linear Algebra, Calculus (I)–(IV), Statistics, Operations Research"
+      - "Fall 2026 (in progress): Diffusion Models and Their Application, Multimodal
+        Artificial Intelligence, Applied Deep Learning"
+
+- id: sslab
+  kind: research
+  role: Undergraduate Researcher, SSLab
+  organization: Dept. of CSIE, National Taiwan University
+  start: "2026-02"
+  end: "2026-06"
+  location: Taipei, Taiwan
+  highlights:
+      - "Project: side-channel analysis of AMD SEV-SNP confidential VMs."
+      - Investigated whether the fsync patterns of a confidential VM can leak information
+        to a malicious hypervisor through host-side I/O metadata.
+      - Built the SEV-SNP experiment environment by resolving QEMU launch and firmware
+        compatibility issues.
+      - Traced host-side VFS fsync events with bpftrace and analyzed system logs to
+        characterize guest activity.
+
+- id: pdao
+  kind: leadership
+  role: Head of Problem-Setting Team
+  organization: PDAO (Programming Design and Optimization) Contest, Dept. of IM, NTU
+  start: "2025-01"
+  period: "2025"
+  highlights:
+      - Led the team that wrote the contest problems, and checked the correctness,
+        difficulty, and test data of each problem.
