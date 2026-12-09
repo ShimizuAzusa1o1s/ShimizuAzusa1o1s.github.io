@@ -1,0 +1,117 @@
+/* Rendered Markdown in notes and projects: text, tables, code blocks, and math. */
+
+.prose {
+    max-width: var(--measure);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.prose h2 {
+    margin-top: var(--space-6);
+}
+
+.prose h3 {
+    margin-top: var(--space-4);
+}
+
+.prose ul,
+.prose ol {
+    margin: 0;
+    padding-left: var(--space-6);
+}
+
+.prose li + li {
+    margin-top: var(--space-1);
+}
+
+.prose blockquote {
+    margin: 0;
+    padding: 0 var(--space-4);
+    color: var(--ink-muted);
+    border-left: 1px solid var(--border-strong);
+}
+
+.prose hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+.prose strong {
+    font-weight: 600;
+}
+
+.prose img {
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+/* Inline code */
+
+.prose :not(pre) > code {
+    padding: 1px var(--space-1);
+    font-size: 0.9em;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+/* Code blocks: surface fill, hairline edge, highlight by weight and lightness only. */
+
+.prose pre.astro-code {
+    margin: 0;
+    padding: var(--space-4);
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 20px;
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.astro-code,
+.astro-code span {
+    color: var(--shiki-light);
+    font-weight: var(--shiki-light-font-weight);
+}
+
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+    color: var(--shiki-dark);
+    font-weight: var(--shiki-dark-font-weight);
+}
+
+/* Tables */
+
+.prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.prose th,
+.prose td {
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.prose th {
+    font-weight: 600;
+    background: var(--surface-muted);
+}
+
+/* Math */
+
+.prose .katex {
+    font-size: 1.05em;
+}
+
+.prose .katex-display {
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}

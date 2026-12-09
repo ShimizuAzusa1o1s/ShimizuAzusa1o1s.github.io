@@ -1,0 +1,40 @@
+---
+// Experience page: one timeline for each kind of position.
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Timeline from "../components/Timeline.astro";
+
+type Kind = CollectionEntry<"experience">["data"]["kind"];
+
+// Groups without entries are hidden, so "work" appears once a job is added.
+const GROUPS: readonly { kind: Kind; title: string }[] = [
+    { kind: "education", title: "Education" },
+    { kind: "research", title: "Research" },
+    { kind: "work", title: "Work" },
+    { kind: "leadership", title: "Leadership" },
+];
+
+// Start dates use "YYYY-MM", so a string compare sorts them by time.
+const entries = (await getCollection("experience")).sort((a, b) =>
+    b.data.start.localeCompare(a.data.start),
+);
+const groups = GROUPS.map((group) => ({
+    ...group,
+    entries: entries.filter((entry) => entry.data.kind === group.kind),
+})).filter((group) => group.entries.length > 0);
+---
+
+<BaseLayout title="Experience" description="Education, work, and research positions.">
+    <div class="page">
+        <header class="page-header">
+            <h1>Experience</h1>
+            <p class="muted">Education, work, and research positions, newest first.</p>
+        </header>
+        {groups.map((group) => (
+            <section class="section">
+                <h2>{group.title}</h2>
+                <Timeline entries={group.entries} />
+            </section>
+        ))}
+    </div>
+</BaseLayout>

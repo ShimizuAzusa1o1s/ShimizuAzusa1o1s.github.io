@@ -1,0 +1,56 @@
+---
+// Detail page for one note. The rest parameter keeps folder paths, such as "algo/kmp".
+import type { GetStaticPaths } from "astro";
+import { render, type CollectionEntry } from "astro:content";
+import ProseLayout from "../../layouts/ProseLayout.astro";
+import { formatDate, getPublishedNotes } from "../../lib/content";
+
+export const getStaticPaths = (async () => {
+    const notes = await getPublishedNotes();
+    return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+    note: CollectionEntry<"notes">;
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const { title, description, date, updated, tags } = note.data;
+---
+
+<ProseLayout
+    title={title}
+    description={description}
+    backHref="/notes/"
+    backLabel="All notes"
+>
+    <div slot="meta" class="meta">
+        <p class="small muted">
+            Published <code>{formatDate(date)}</code>
+            {updated && (
+                <span>
+                    · Updated <code>{formatDate(updated)}</code>
+                </span>
+            )}
+        </p>
+        <ul class="tags">
+            {tags.map((tag) => (
+                <li>
+                    <a class="tag label" href={`/notes/tags/${tag}/`}>
+                        {tag}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+    <Content />
+</ProseLayout>
+
+<style>
+    .meta {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+</style>

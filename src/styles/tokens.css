@@ -1,0 +1,59 @@
+/* Azusa Minimal tokens, copied from design-system/tokens.json (version 3). */
+
+:root {
+    color-scheme: light;
+
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-muted: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #64748b;
+    --ink: #0f172a;
+    --ink-muted: #475569;
+    --accent: #1e293b;
+    --accent-hover: #334155;
+    --accent-ink: #f8fafc;
+    --focus: #2563eb;
+    --danger: #b91c1c;
+    --success: #15803d;
+    --shadow-overlay: 0 4px 16px rgba(15, 23, 42, 0.08);
+
+    --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-full: 9999px;
+
+    /* About 640px at body size keeps lines between 60 and 75 characters. */
+    --measure: 640px;
+    --page-width: 960px;
+}
+
+/* The theme script sets data-theme before first paint, so dark tokens live here once. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-muted: #172033;
+    --border: #334155;
+    --border-strong: #748499;
+    --ink: #f1f5f9;
+    --ink-muted: #94a3b8;
+    --accent: #e2e8f0;
+    --accent-hover: #cbd5e1;
+    --accent-ink: #0f172a;
+    --focus: #60a5fa;
+    --danger: #f87171;
+    --success: #4ade80;
+    --shadow-overlay: 0 4px 16px rgba(0, 0, 0, 0.4);
+}

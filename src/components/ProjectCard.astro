@@ -1,0 +1,47 @@
+---
+// Card for one project: title, summary, stack tags, and links.
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, summary, stack, repo, demo } = project.data;
+---
+
+<article class="card">
+    <h3>
+        <a class="title" href={`/projects/${project.id}/`}>
+            {title}
+        </a>
+    </h3>
+    <p class="muted">{summary}</p>
+    <ul class="tags">
+        {stack.map((item) => (
+            <li>
+                <span class="tag label">{item}</span>
+            </li>
+        ))}
+    </ul>
+    <p class="small links">
+        {repo && <a href={repo}>Source</a>}
+        {demo && <a href={demo}>Demo</a>}
+    </p>
+</article>
+
+<style>
+    .title {
+        text-decoration: none;
+    }
+
+    .title:hover {
+        text-decoration: underline;
+    }
+
+    .links {
+        display: flex;
+        gap: var(--space-4);
+        margin-top: auto;
+    }
+</style>

@@ -1,0 +1,31 @@
+---
+// Notes index: tag filter links and the list of all notes.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NoteList from "../../components/NoteList.astro";
+import { countTags, getPublishedNotes } from "../../lib/content";
+
+const notes = await getPublishedNotes();
+const tags = countTags(notes);
+---
+
+<BaseLayout
+    title="Notes"
+    description="Programming notes on algorithms, systems, and ML."
+>
+    <div class="page">
+        <header class="page-header">
+            <h1>Notes</h1>
+            <p class="muted">Programming notes, newest first.</p>
+        </header>
+        <ul class="tags" aria-label="Tags">
+            {tags.map(([tag, count]) => (
+                <li>
+                    <a class="tag label" href={`/notes/tags/${tag}/`}>
+                        {tag} {count}
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <NoteList notes={notes} />
+    </div>
+</BaseLayout>

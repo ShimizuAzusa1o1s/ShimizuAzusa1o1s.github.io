@@ -1,0 +1,48 @@
+---
+// Bottom bar: copyright line and contact links.
+import { CONTACTS, SITE } from "../site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+    <div class="container bar small muted">
+        <p>
+            © {year} {SITE.author}
+        </p>
+        <ul class="links">
+            {CONTACTS.map((link) => (
+                <li>
+                    <a href={link.href}>{link.label}</a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        border-top: 1px solid var(--border);
+    }
+
+    .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        min-height: 64px;
+        flex-wrap: wrap;
+    }
+
+    .links {
+        display: flex;
+        gap: var(--space-4);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .links a {
+        color: var(--ink-muted);
+    }
+</style>

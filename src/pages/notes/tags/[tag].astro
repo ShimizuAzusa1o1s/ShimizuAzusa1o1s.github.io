@@ -1,0 +1,36 @@
+---
+// Notes that carry one tag.
+import type { GetStaticPaths } from "astro";
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import NoteList from "../../../components/NoteList.astro";
+import { countTags, getPublishedNotes } from "../../../lib/content";
+
+export const getStaticPaths = (async () => {
+    const notes = await getPublishedNotes();
+    return countTags(notes).map(([tag]) => ({
+        params: { tag },
+        props: { notes: notes.filter((note) => note.data.tags.includes(tag)) },
+    }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+    notes: CollectionEntry<"notes">[];
+}
+
+const { tag } = Astro.params;
+const { notes } = Astro.props;
+---
+
+<BaseLayout title={`Tag: ${tag}`} description={`Notes tagged ${tag}.`}>
+    <div class="page">
+        <header class="page-header">
+            <a class="small muted" href="/notes/">
+                ← All notes
+            </a>
+            <h1>Tag: {tag}</h1>
+            <p class="muted">{notes.length} notes</p>
+        </header>
+        <NoteList notes={notes} />
+    </div>
+</BaseLayout>

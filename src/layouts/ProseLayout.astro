@@ -1,0 +1,31 @@
+---
+// Layout for one rendered Markdown entry: title block, metadata, and prose body.
+import "katex/dist/katex.min.css";
+import "../styles/prose.css";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+    title: string;
+    description: string;
+    backHref: string;
+    backLabel: string;
+}
+
+const { title, description, backHref, backLabel } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+    <article class="page">
+        <header class="page-header">
+            <a class="small muted" href={backHref}>
+                ← {backLabel}
+            </a>
+            <h1>{title}</h1>
+            <p class="muted">{description}</p>
+            <slot name="meta" />
+        </header>
+        <div class="prose">
+            <slot />
+        </div>
+    </article>
+</BaseLayout>

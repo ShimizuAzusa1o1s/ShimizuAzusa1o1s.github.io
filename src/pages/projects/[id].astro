@@ -1,0 +1,58 @@
+---
+// Detail page for one project, rendered from its Markdown file.
+import type { GetStaticPaths } from "astro";
+import { render, type CollectionEntry } from "astro:content";
+import ProseLayout from "../../layouts/ProseLayout.astro";
+import { getProjects } from "../../lib/content";
+
+export const getStaticPaths = (async () => {
+    const projects = await getProjects();
+    return projects.map((project) => ({
+        params: { id: project.id },
+        props: { project },
+    }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+    project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, stack, repo, demo } = project.data;
+---
+
+<ProseLayout
+    title={title}
+    description={summary}
+    backHref="/projects/"
+    backLabel="All projects"
+>
+    <div slot="meta" class="meta">
+        <ul class="tags">
+            {stack.map((item) => (
+                <li>
+                    <span class="tag label">{item}</span>
+                </li>
+            ))}
+        </ul>
+        <p class="small links">
+            {repo && <a href={repo}>Source</a>}
+            {demo && <a href={demo}>Demo</a>}
+        </p>
+    </div>
+    <Content />
+</ProseLayout>
+
+<style>
+    .meta {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .links {
+        display: flex;
+        gap: var(--space-4);
+    }
+</style>
