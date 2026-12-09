@@ -58,29 +58,105 @@
     border-radius: var(--radius-sm);
 }
 
-/* Code blocks: surface fill, hairline edge, highlight by weight and lightness only. */
+/* Code cells: a header with the language and a copy button, then the colored code. */
 
-.prose pre.astro-code {
+.code-cell {
     margin: 0;
-    padding: var(--space-4);
-    overflow-x: auto;
-    font-size: 13px;
-    line-height: 20px;
-    background: var(--surface) !important;
+    overflow: hidden;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
 }
 
+.code-cell-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+    background: var(--surface-muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.code-cell-lang {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-muted);
+}
+
+/* Ghost button, as the design system defines it. */
+.code-cell-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    font: inherit;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.code-cell-copy:hover {
+    color: var(--ink);
+    background: var(--surface);
+}
+
+.code-cell-copy .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.prose .code-cell pre.astro-code {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 20px;
+    background: var(--surface) !important;
+    /* Show operators such as != as typed, not as a joined glyph. */
+    font-variant-ligatures: none;
+}
+
+/* Line numbers come from a CSS counter, so copying the code skips them. */
+.astro-code code {
+    counter-reset: line;
+}
+
+.astro-code .line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    min-width: 2ch;
+    margin-right: var(--space-4);
+    text-align: right;
+    color: var(--ink-muted);
+    user-select: none;
+}
+
+/* Shiki emits both GitHub themes as variables, and data-theme picks one. */
 .astro-code,
 .astro-code span {
     color: var(--shiki-light);
+    font-style: var(--shiki-light-font-style);
     font-weight: var(--shiki-light-font-weight);
 }
 
 :root[data-theme="dark"] .astro-code,
 :root[data-theme="dark"] .astro-code span {
     color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style);
     font-weight: var(--shiki-dark-font-weight);
+}
+
+.astro-code .line::before,
+:root[data-theme="dark"] .astro-code .line::before {
+    color: var(--ink-muted);
 }
 
 /* Tables */

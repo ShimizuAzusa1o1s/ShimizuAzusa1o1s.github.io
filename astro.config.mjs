@@ -1,7 +1,7 @@
-// Astro build config: site URL, math rendering, and code highlighting themes.
+// Astro build config: site URL, math rendering, and code highlighting.
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
-import { codeThemeDark, codeThemeLight } from "./src/lib/code-themes.mjs";
+import { codeCellTransformer } from "./src/lib/code-cell.mjs";
 import { katexPlugin } from "./src/lib/katex-plugin.mjs";
 
 export default defineConfig({
@@ -13,9 +13,10 @@ export default defineConfig({
             mdastPlugins: [katexPlugin],
         }),
         shikiConfig: {
-            themes: { light: codeThemeLight, dark: codeThemeDark },
+            themes: { light: "github-light", dark: "github-dark" },
             // Emit CSS variables only, so the theme toggle can switch the colors.
             defaultColor: false,
+            transformers: [codeCellTransformer],
         },
     },
 });

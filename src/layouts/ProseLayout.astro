@@ -29,3 +29,31 @@ const { title, description, backHref, backLabel } = Astro.props;
         </div>
     </article>
 </BaseLayout>
+
+<script>
+    // One listener serves every copy button that src/lib/code-cell.mjs adds.
+    const RESET_DELAY_MS = 2000;
+
+    document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest(".code-cell-copy");
+        const code = button?.closest(".code-cell")?.querySelector("pre code");
+        const label = button?.querySelector(".code-cell-copy-label");
+        if (!code || !label) return;
+
+        // textContent skips the CSS line numbers, so the copy holds only the code.
+        navigator.clipboard
+            .writeText(code.textContent ?? "")
+            .then(() => {
+                label.textContent = "Copied";
+            })
+            .catch(() => {
+                label.textContent = "Failed";
+            })
+            .finally(() => {
+                setTimeout(() => {
+                    label.textContent = "Copy";
+                }, RESET_DELAY_MS);
+            });
+    });
+</script>

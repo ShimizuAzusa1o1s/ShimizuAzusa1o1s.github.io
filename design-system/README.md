@@ -84,8 +84,10 @@ Slides use their own scale on a 1920×1080 canvas. The weights and letter spacin
 
 ### Code
 
-- Set code blocks on a `surface` fill with a 1px `border` edge and `radius-md` corners.
-- Highlight with weight and lightness only. Keywords use weight 600, comments use `ink-muted`, and key lines get a `surface-muted` band.
+- Set code blocks as a code cell: a `surface` fill with a 1px `border` edge and `radius-md` corners.
+- Give the cell a header row on a `surface-muted` fill with a `border` line below it. Put the language in the code font at `label` size and `ink-muted` on the left, and a ghost "Copy" button on the right.
+- Show line numbers in `ink-muted`, in a column that copying skips.
+- Highlight code with the GitHub Light and GitHub Dark syntax themes, so each site theme gets its matching code colors. This is the one exception to the slate palette, because syntax color helps the reader scan code. On slides, still highlight with weight and lightness only: keywords use weight 600, comments use `ink-muted`, and key lines get a `surface-muted` band.
 - On slides, a text phrase cannot change font inside a line. So put each code symbol in its own block, such as a line under the sentence or a table cell, and reword the sentence around it.
 - If a whole table holds code values, set the whole table in the code font. Write results as code, such as `True` and `False`, not "yes" and "no".
 
