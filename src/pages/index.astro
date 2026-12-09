@@ -13,16 +13,25 @@ const notes = (await getPublishedNotes()).slice(0, 5);
 <BaseLayout>
     <div class="page">
         <section class="hero">
-            <h1 class="display">Hi, I'm {SITE.shortName}.</h1>
-            <p class="muted lead">{SITE.tagline}</p>
-            <p class="actions">
-                <a class="button button-primary" href="/notes/">
-                    Read notes
-                </a>
-                <a class="button button-secondary" href="/experience/">
-                    See experience
-                </a>
-            </p>
+            <img
+                class="avatar"
+                src="/images/avatar.jpg"
+                alt={`Avatar of ${SITE.author}`}
+                width="96"
+                height="96"
+            />
+            <div class="hero-text">
+                <h1 class="display">Hi, I'm {SITE.shortName}.</h1>
+                <p class="muted lead">{SITE.tagline}</p>
+                <p class="actions">
+                    <a class="button button-primary" href="/notes/">
+                        Read notes
+                    </a>
+                    <a class="button button-secondary" href="/experience/">
+                        See experience
+                    </a>
+                </p>
+            </div>
         </section>
 
         <section class="section">
@@ -54,10 +63,32 @@ const notes = (await getPublishedNotes()).slice(0, 5);
 <style>
     .hero {
         display: flex;
+        align-items: flex-start;
+        gap: var(--space-6);
+        padding: var(--space-8) 0;
+    }
+
+    /* On narrow screens the avatar sits above the text. */
+    @media (max-width: 560px) {
+        .hero {
+            flex-direction: column;
+        }
+    }
+
+    .avatar {
+        flex: none;
+        width: 96px;
+        height: 96px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-full);
+        object-fit: cover;
+    }
+
+    .hero-text {
+        display: flex;
         flex-direction: column;
         gap: var(--space-4);
         max-width: var(--measure);
-        padding: var(--space-8) 0;
     }
 
     .actions {
