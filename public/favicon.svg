@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-    <rect width="32" height="32" rx="6" fill="#1e293b" />
-    <path d="M9 24 16 8l7 16M11.6 18h8.8" fill="none" stroke="#f8fafc" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <!-- 8-bit jellyfish: slate outline, sky body, pale highlight, pink cheeks, sky tentacles. -->
+    <path fill="#0f172a" d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM7 8h2v1h-2zM14 8h1v1h-1zM1 9h14v1h-14z" />
+    <path fill="#7dd3fc" d="M5 2h6v1h-6zM3 3h2v1h-2zM7 3h6v1h-6zM2 4h1v1h-1zM5 4h9v1h-9zM2 5h1v1h-1zM4 5h10v1h-10zM2 6h3v1h-3zM6 6h4v1h-4zM11 6h3v1h-3zM2 7h3v1h-3zM6 7h4v1h-4zM11 7h3v1h-3zM2 8h1v1h-1zM4 8h3v1h-3zM9 8h3v1h-3zM13 8h1v1h-1z" />
+    <path fill="#e0f2fe" d="M5 3h2v1h-2zM3 4h2v1h-2zM3 5h1v1h-1z" />
+    <path fill="#f9a8d4" d="M3 8h1v1h-1zM12 8h1v1h-1z" />
+    <path fill="#0ea5e9" d="M3 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1z" />
 </svg>
