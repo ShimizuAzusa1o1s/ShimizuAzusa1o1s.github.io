@@ -20,6 +20,8 @@ Astro 7. `src/lib/katex-plugin.mjs` renders the math with KaTeX at build time.
 | `npm run check`   | Check types in `.astro` and `.ts` files.    |
 | `npm run format`  | Format all files with Prettier.             |
 
+`npm run fetch:cses-tasks` refreshes `src/data/cses-tasks.json` from the CSES website.
+
 ## Structure
 
 ```
@@ -30,14 +32,19 @@ src/
 │   ├── notes/*.md          Programming notes
 │   ├── projects/*.md       Project pages
 │   └── experience.yaml     Timeline entries
+├── data/cses-tasks.json    CSES task IDs, titles, and categories
+├── lib/cses-loader.ts      Loads CSES notes from the CSES folder
 ├── layouts/                Page shell and Markdown layout
 ├── components/             Header, footer, cards, timeline
 ├── pages/                  One file for each route
 └── styles/                 tokens.css, global.css, prose.css
+templates/project.md        Project page template, never built
 design-system/              Azusa Minimal design system (reference copy)
 ```
 
 ## Add content
+
+Write every note and project title in title case, such as "KMP String Search".
 
 ### Note
 
@@ -45,7 +52,7 @@ Create `src/content/notes/<slug>.md`. A subfolder path becomes part of the URL.
 
 ```markdown
 ---
-title: Union-find
+title: Union-Find
 description: Merge sets and test membership in near-constant time.
 date: 2026-12-10
 tags: [algorithms, data-structures]
@@ -59,8 +66,19 @@ A note with `draft: true` shows in `npm run dev` only.
 
 ### Project
 
-Create `src/content/projects/<slug>.md` with `title`, `summary`, `date`, and `stack`.
+Copy `templates/project.md` to `src/content/projects/<slug>.md`, then fill it in.
 Add `repo` and `demo` links if they exist. Set `featured: true` to show it on the home page.
+
+### CSES note
+
+CSES notes live in the separate repository `ShimizuAzusa1o1s/cses`, and its README gives
+the folder layout. `src/lib/cses-loader.ts` reads them into the `cses` collection.
+
+- Locally, the loader reads `../cses`, so keep that folder next to this one. `npm run dev`
+  reloads when a file there changes. Set `CSES_DIR` to use another folder.
+- In CI, the deploy workflow checks out the CSES repository into `cses/` and sets
+  `CSES_DIR=cses`.
+- A push to the CSES repository sends a `cses-updated` event, so this site rebuilds.
 
 ### Experience
 
@@ -78,6 +96,5 @@ The site follows the **Azusa Minimal** design system. The rules are in
 
 ## Deploy
 
-1. Create the public repository `ShimizuAzusa1o1s.github.io` on GitHub.
-2. In the repository settings, open **Pages** and set **Source** to **GitHub Actions**.
-3. Push the `main` branch. The workflow in `.github/workflows/deploy.yml` builds and deploys.
+A push to `main` runs `.github/workflows/deploy.yml`, which builds and deploys the site.
+GitHub Pages uses **GitHub Actions** as its source, so the default Jekyll build does not run.
