@@ -1,0 +1,25 @@
+{
+  "v": 3,
+  "assetGroups": {},
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-05T16:10:00Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [],
+  "lastChange": {
+    "at": "2026-12-06T02:15:00Z",
+    "by": "Azusa",
+    "note": "Added font roles (Inter for text, LaTeX for math, JetBrains Mono for code), a mono family, Code type styles, and code block rules.",
+    "via": "Claude chat"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "AzusaMinimal",
+  "sections": {},
+  "title": "Azusa Minimal"
+}

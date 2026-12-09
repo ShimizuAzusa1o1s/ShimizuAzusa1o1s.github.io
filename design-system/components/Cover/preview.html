@@ -1,0 +1,60 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); font-family: var(--font-sans); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--bg); }
+  .art { position: absolute; left: 0; top: 0; }
+  .ink { fill: var(--ink); }
+  .acc { fill: var(--accent-hover); }
+  .strong { fill: var(--border-strong); }
+  .hair { fill: var(--border); }
+  .dot { fill: var(--ink-muted); }
+  .tile { rx: var(--radius-md); ry: var(--radius-md); }
+  .text { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
+  .name { margin: 0; color: var(--ink); font-size: 88px; line-height: 0.95; font-weight: 600; letter-spacing: -0.03em; }
+  .tag { margin: 8px 0 0; color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <svg class="art" width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocks: ink 192x240 slab, accent-hover 160x144, border-strong 48x192 bleeding right, border 96x56 tint
+      arrangement: one tall slab bleeding off the top with satellites, all right of x=480
+      pattern: dot grid at space-4 pitch; "precise, 4px grid, borders not shadows" picks the technical dot row
+      scales: space-4 (16) pitch, space-6 (24) and space-8 (32) gaps, radius-md corners
+    -->
+    <rect class="hair tile" x="528" y="32" width="96" height="56"/>
+    <rect class="acc tile" x="528" y="112" width="144" height="144"/>
+    <rect class="ink tile" x="704" y="-16" width="176" height="240"/>
+    <rect class="strong tile" x="912" y="48" width="64" height="192"/>
+    <g id="dots"></g>
+  </svg>
+  <div class="text">
+    <h1 class="name">Azusa<br>Minimal</h1>
+    <p class="tag">Quiet slate neutrals, one accent, and space as structure.</p>
+  </div>
+</div>
+<script>
+  (function () {
+    var g = document.getElementById('dots');
+    var ns = 'http://www.w3.org/2000/svg';
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 8; c++) {
+        var d = document.createElementNS(ns, 'circle');
+        d.setAttribute('class', 'dot');
+        d.setAttribute('cx', 720 + c * 16);
+        d.setAttribute('cy', 248 + r * 16);
+        d.setAttribute('r', 1.5);
+        g.appendChild(d);
+      }
+    }
+  })();
+</script>
+</body>
+</html>
