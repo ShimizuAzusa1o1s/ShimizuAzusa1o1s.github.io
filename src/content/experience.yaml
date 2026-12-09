@@ -25,6 +25,13 @@
       - "Fall 2026 (in progress): Diffusion Models and Their Application, Multimodal
         Artificial Intelligence, Applied Deep Learning"
 
+- id: salm-lab
+  kind: research
+  role: Undergraduate Researcher, SALM-Lab
+  organization: Dept. of CSIE, National Taiwan University
+  start: "2026-12"
+  location: Taipei, Taiwan
+
 - id: sslab
   kind: research
   role: Undergraduate Researcher, SSLab

@@ -15,7 +15,7 @@ export const SITE = {
     author: "Tzu-Yi Wang",
     shortName: "Tzu-Yi",
     tagline:
-        "CS student at NTU. I learn ML and systems, and I keep notes along the way.",
+        "CSIE student at NTU. I mainly focus on diffusion-based generative models, and keep the notes along the way.",
     description: "Experience, projects, and programming notes of Tzu-Yi Wang.",
 } as const;
 

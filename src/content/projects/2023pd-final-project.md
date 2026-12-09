@@ -40,7 +40,7 @@ Each frame runs the same steps at up to 60 frames per second.
 
 ## Later fixes
 
-In 2026 I returned to the project and fixed several bugs. For example, the game
+A 2026 revision fixed several bugs. For example, the game
 crashed on exit, because it destroyed the window before the renderer. Bullets that
 left the screen were never destroyed, and one texture leaked every second. The
 README in the repository lists every fix.

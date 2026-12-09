@@ -8,8 +8,8 @@ featured: true
 
 Final project for Foundations of Artificial Intelligence, Feb 2026 – Jun 2026.
 
-This page is a short summary for now. I plan to refine the project and write the full
-design in 2027.
+This page is a short summary. A refined version of the project and the full design are
+planned for 2027.
 
 ## Task
 
