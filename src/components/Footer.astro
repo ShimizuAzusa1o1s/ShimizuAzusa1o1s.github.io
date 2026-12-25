@@ -6,10 +6,8 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-    <div class="container bar small muted">
-        <p>
-            © {year} {SITE.author}
-        </p>
+    <div class="container bar mono muted">
+        <p>{`© ${year} ${SITE.author}`}</p>
         <ul class="links">
             {CONTACTS.map((link) => (
                 <li>
@@ -27,16 +25,17 @@ const year = new Date().getFullYear();
 
     .bar {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: var(--space-4);
-        min-height: 64px;
-        flex-wrap: wrap;
+        min-height: 80px;
+        text-transform: uppercase;
     }
 
     .links {
         display: flex;
-        gap: var(--space-4);
+        gap: var(--space-6);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -44,5 +43,10 @@ const year = new Date().getFullYear();
 
     .links a {
         color: var(--ink-muted);
+        text-decoration: none;
+    }
+
+    .links a:hover {
+        color: var(--ink);
     }
 </style>

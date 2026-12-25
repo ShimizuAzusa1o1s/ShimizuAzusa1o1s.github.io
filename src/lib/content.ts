@@ -1,5 +1,6 @@
 // Queries and formatters shared by the pages.
 import { getCollection, type CollectionEntry } from "astro:content";
+import CSES_TASKS from "../data/cses-tasks.json";
 
 /**
  * Return the published notes, newest first.
@@ -39,6 +40,42 @@ export async function getCsesCategories(): Promise<CsesCategory[]> {
         groups.set(note.data.category, group);
     }
     return [...groups].map(([name, entries]) => ({ name, notes: entries }));
+}
+
+export interface CsesProgress {
+    readonly solved: number;
+    readonly total: number;
+}
+
+/**
+ * Count the solved and the available CSES problems.
+ *
+ * @param category - Limits the count to one CSES category.
+ */
+export async function getCsesProgress(category?: string): Promise<CsesProgress> {
+    const inScope = (item: { category: string }): boolean =>
+        category === undefined || item.category === category;
+    const notes = await getCollection("cses");
+    return {
+        solved: notes.filter((note) => inScope(note.data)).length,
+        total: CSES_TASKS.filter(inScope).length,
+    };
+}
+
+/**
+ * Return the date label of an experience entry, such as "2026-02 – 2026-06".
+ */
+export function formatPeriod(data: CollectionEntry<"experience">["data"]): string {
+    return data.period ?? `${data.start} – ${data.end ?? "Present"}`;
+}
+
+/**
+ * Return the experience entries, newest first.
+ */
+export async function getExperience(): Promise<CollectionEntry<"experience">[]> {
+    // Start dates use "YYYY-MM", so a string compare sorts them by time.
+    const entries = await getCollection("experience");
+    return entries.sort((a, b) => b.data.start.localeCompare(a.data.start));
 }
 
 /**

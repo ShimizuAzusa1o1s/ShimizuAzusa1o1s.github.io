@@ -1,69 +1,64 @@
 ---
 // About page: casual bio, skills, contact links, and the CV download.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
+import SkillMatrix from "../components/SkillMatrix.astro";
 import { CONTACTS, SITE } from "../site";
-
-const SKILLS: readonly { area: string; items: string }[] = [
-    { area: "Programming", items: "C/C++, Python" },
-    { area: "Tools", items: "Linux, QEMU, bpftrace" },
-    { area: "English", items: "TOEIC Listening and Reading 925" },
-];
 ---
 
 <BaseLayout title="About" description={`About ${SITE.author}.`}>
     <div class="page">
-        <header class="page-header">
-            <h1>About</h1>
-        </header>
-
-        <section class="bio">
-            <p>
-                Hi, I'm {SITE.shortName}. I study Computer Science and Information
-                Engineering at National Taiwan University. I started in Information
-                Management and switched to CSIE in 2025. I will stay at NTU for my M.S.,
-                which starts in fall 2027.
-            </p>
-            <p>
-                These days I spend most of my time on machine learning. This semester I
-                take courses on diffusion models, multimodal AI, and applied deep
-                learning. I also tried systems security research at SSLab, where I
-                looked at side channels in confidential VMs. I am still new to research,
-                so I am happy to learn from anyone who wants to chat about it.
-            </p>
-            <p>
-                Outside of class, I like to play chess. I write the notes on this site
-                while I learn, mostly so that future me can find them again.
-            </p>
-            <p class="cv">
-                <a class="button button-primary" href="/cv.pdf">
-                    Download CV
-                </a>
-            </p>
+        <section class="split">
+            <SectionHead level="h1" title="About">
+                <img
+                    class="avatar"
+                    src="/images/avatar.jpg"
+                    alt={`Avatar of ${SITE.author}`}
+                    width="128"
+                    height="128"
+                />
+            </SectionHead>
+            <div class="bio">
+                <p>
+                    Hi, I'm {SITE.shortName}. I study Computer Science and Information
+                    Engineering at National Taiwan University. I started in Information
+                    Management and switched to CSIE in 2025. I will stay at NTU for my
+                    M.S., which starts in fall 2027.
+                </p>
+                <p>
+                    These days I spend most of my time on machine learning. I also tried
+                    systems security research at SSLab, where I looked at side channels
+                    in confidential VMs. I am still new to research, so I am happy to
+                    learn from anyone who wants to chat about it.
+                </p>
+                <p>
+                    Outside of class, I like to play chess. I write the notes on this
+                    site while I learn, mostly so that future me can find them again.
+                </p>
+                <p>
+                    <a class="button button-primary" href="/cv.pdf">
+                        Download CV
+                    </a>
+                </p>
+            </div>
         </section>
 
-        <section class="section">
-            <h2>Skills</h2>
-            <table class="skills">
-                <tbody>
-                    {SKILLS.map((row) => (
-                        <tr>
-                            <th scope="row">{row.area}</th>
-                            <td>{row.items}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+        <section class="split group">
+            <h2 class="caps">Skills</h2>
+            <SkillMatrix />
         </section>
 
-        <section class="section">
-            <h2>Contact</h2>
-            <ul class="contacts">
+        <section class="split group">
+            <h2 class="caps">Contact</h2>
+            <div class="actions">
                 {CONTACTS.map((link) => (
-                    <li>
-                        <a href={link.href}>{link.label}</a>
-                    </li>
+                    <a class="button button-secondary" href={link.href}>
+                        <Icon name={link.icon} small />
+                        {link.label}
+                    </a>
                 ))}
-            </ul>
+            </div>
         </section>
     </div>
 </BaseLayout>
@@ -72,37 +67,20 @@ const SKILLS: readonly { area: string; items: string }[] = [
     .bio {
         display: flex;
         flex-direction: column;
-        gap: var(--space-4);
-        max-width: var(--measure);
+        gap: var(--space-6);
+        max-width: 720px;
+        font-size: 18px;
+        line-height: 30px;
     }
 
-    .cv {
-        margin-top: var(--space-2);
+    .avatar {
+        display: block;
+        margin-top: var(--space-4);
+        border: 1px solid var(--border);
     }
 
-    .skills {
-        max-width: var(--measure);
-        border-collapse: collapse;
-    }
-
-    .skills th,
-    .skills td {
-        padding: var(--space-2) var(--space-3);
-        text-align: left;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .skills th {
-        width: 140px;
-        font-weight: 500;
-        color: var(--ink-muted);
-    }
-
-    .contacts {
-        display: flex;
-        gap: var(--space-4);
-        margin: 0;
-        padding: 0;
-        list-style: none;
+    .group {
+        padding-top: var(--space-12);
+        border-top: 1px solid var(--border);
     }
 </style>

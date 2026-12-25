@@ -94,6 +94,9 @@ The site follows the **Azusa Minimal** design system. The rules are in
 `design-system/README.md`, and the token values are in `design-system/tokens.json`.
 `src/styles/tokens.css` copies these values, so update both files together.
 
+The page layout follows [Devstarter](https://github.com/zippystarter/template-devstarter)
+by Zippystarter, which uses the Apache 2.0 license. The site rebuilds the layout in Astro.
+
 ## Deploy
 
 A push to `main` runs `.github/workflows/deploy.yml`, which builds and deploys the site.

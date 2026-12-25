@@ -4,6 +4,7 @@ import type { GetStaticPaths } from "astro";
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import NoteList from "../../../components/NoteList.astro";
+import SectionHead from "../../../components/SectionHead.astro";
 import { countTags, getPublishedNotes } from "../../../lib/content";
 
 export const getStaticPaths = (async () => {
@@ -24,13 +25,15 @@ const { notes } = Astro.props;
 
 <BaseLayout title={`Tag: ${tag}`} description={`Notes tagged ${tag}.`}>
     <div class="page">
-        <header class="page-header">
-            <a class="small muted" href="/notes/">
+        <SectionHead
+            level="h1"
+            title={`Tag: ${tag}`}
+            lead={notes.length === 1 ? "1 note" : `${notes.length} notes`}
+        >
+            <a slot="before" class="mono muted" href="/notes/">
                 ← All notes
             </a>
-            <h1>Tag: {tag}</h1>
-            <p class="muted">{notes.length} notes</p>
-        </header>
+        </SectionHead>
         <NoteList notes={notes} />
     </div>
 </BaseLayout>

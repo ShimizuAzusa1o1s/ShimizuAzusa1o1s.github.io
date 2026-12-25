@@ -1,107 +1,176 @@
 ---
-// Home page: introduction, featured projects, and the latest notes.
+// Home page: hero, projects, experience, skills, latest notes, and contact.
+// The section layout follows the Devstarter template by Zippystarter.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CsesRow from "../components/CsesRow.astro";
+import Hero from "../components/Hero.astro";
+import Icon from "../components/Icon.astro";
 import NoteList from "../components/NoteList.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { getProjects, getPublishedNotes } from "../lib/content";
-import { SITE } from "../site";
+import SectionHead from "../components/SectionHead.astro";
+import SkillMatrix from "../components/SkillMatrix.astro";
+import Timeline from "../components/Timeline.astro";
+import { getExperience, getProjects, getPublishedNotes } from "../lib/content";
+import { CONTACTS } from "../site";
 
-const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
-const notes = (await getPublishedNotes()).slice(0, 5);
+const FOCUS_AREAS = [
+    { label: "DIFFUSION_MODELS", icon: "waves" },
+    { label: "MULTIMODAL_AI", icon: "layers" },
+    { label: "SYSTEMS_SECURITY", icon: "shield" },
+] as const;
+
+const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const experience = await getExperience();
+const notes = (await getPublishedNotes()).slice(0, 4);
 ---
 
-<BaseLayout>
-    <div class="page">
-        <section class="hero">
-            <img
-                class="avatar"
-                src="/images/avatar.jpg"
-                alt={`Avatar of ${SITE.author}`}
-                width="96"
-                height="96"
-            />
-            <div class="hero-text">
-                <h1 class="display">Hi, I'm {SITE.shortName}.</h1>
-                <p class="muted lead">{SITE.tagline}</p>
-                <p class="actions">
-                    <a class="button button-primary" href="/notes/">
-                        Read notes
-                    </a>
-                    <a class="button button-secondary" href="/experience/">
-                        See experience
-                    </a>
-                </p>
-            </div>
-        </section>
+<BaseLayout fullWidth>
+    <Hero />
 
-        <section class="section">
-            <div class="section-head">
-                <h2>Featured projects</h2>
-                <a class="small" href="/projects/">
-                    All projects
-                </a>
-            </div>
+    <section class="band" id="projects">
+        <div class="container stack-large">
+            <SectionHead
+                title="Selected Works"
+                lead="Course projects and personal projects, newest first."
+            />
             <div class="grid">
                 {projects.map((project) => (
                     <ProjectCard project={project} />
                 ))}
             </div>
-        </section>
+            <a class="button button-secondary more" href="/projects/">
+                View all projects
+            </a>
+        </div>
+    </section>
 
-        <section class="section">
-            <div class="section-head">
-                <h2>Latest notes</h2>
-                <a class="small" href="/notes/">
-                    All notes
+    <section class="band" id="experience">
+        <div class="container split">
+            <SectionHead title="Career_Log" lead="Education, research, and leadership.">
+                <a class="button button-secondary" href="/experience/">
+                    View details
                 </a>
+            </SectionHead>
+            <Timeline entries={experience} compact />
+        </div>
+    </section>
+
+    <section class="band band-quiet" id="skills">
+        <div class="container split">
+            <div class="stack-large">
+                <SectionHead
+                    title="Tech_Stack"
+                    lead="Fields of study, and the languages and tools behind the projects."
+                />
+                <ul class="tiles">
+                    {FOCUS_AREAS.map(({ label, icon }) => (
+                        <li class="tile mono">
+                            <Icon name={icon} />
+                            {label}
+                        </li>
+                    ))}
+                </ul>
             </div>
-            <NoteList notes={notes} />
-        </section>
-    </div>
+            <SkillMatrix />
+        </div>
+    </section>
+
+    <section class="band" id="notes">
+        <div class="container stack-large">
+            <SectionHead title="Transmissions" />
+            <NoteList notes={notes}>
+                <CsesRow />
+            </NoteList>
+            <a class="button button-secondary more" href="/notes/">
+                View all notes
+            </a>
+        </div>
+    </section>
+
+    <section class="band band-raised" id="contact">
+        <div class="container contact">
+            <h2 class="caps">Initiate_Contact</h2>
+            <p class="muted">
+                Questions about a project or a note are welcome by email or on GitHub.
+            </p>
+            <div class="actions">
+                {CONTACTS.map((link) => (
+                    <a class="button button-secondary" href={link.href}>
+                        <Icon name={link.icon} small />
+                        {link.label}
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
 </BaseLayout>
 
 <style>
-    .hero {
-        display: flex;
-        align-items: flex-start;
-        gap: var(--space-6);
-        padding: var(--space-8) 0;
+    .band {
+        padding: var(--space-24) 0;
+        border-top: 1px solid var(--border);
     }
 
-    /* On narrow screens the avatar sits above the text. */
-    @media (max-width: 560px) {
-        .hero {
-            flex-direction: column;
+    .band-quiet {
+        background: var(--surface-muted);
+    }
+
+    .band-raised {
+        background: var(--surface);
+    }
+
+    @media (max-width: 760px) {
+        .band {
+            padding: var(--space-16) 0;
         }
     }
 
-    .avatar {
-        flex: none;
-        width: 96px;
-        height: 96px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-full);
-        object-fit: cover;
-    }
-
-    .hero-text {
+    .stack-large {
         display: flex;
         flex-direction: column;
-        gap: var(--space-4);
-        max-width: var(--measure);
+        gap: var(--space-12);
     }
 
-    .actions {
-        display: flex;
-        flex-wrap: wrap;
+    .more {
+        align-self: center;
+    }
+
+    .tiles {
+        display: grid;
         gap: var(--space-3);
-        margin-top: var(--space-2);
+        max-width: 420px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
     }
 
-    .section-head {
+    .tile {
         display: flex;
-        align-items: baseline;
-        justify-content: space-between;
+        align-items: center;
         gap: var(--space-4);
+        padding: var(--space-4) var(--space-6);
+        background: var(--bg);
+        border: 1px solid var(--border);
+    }
+
+    .tile:hover {
+        border-color: var(--border-strong);
+    }
+
+    .tile :global(.icon) {
+        width: 32px;
+        height: 32px;
+    }
+
+    .contact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-6);
+        text-align: center;
+    }
+
+    .contact .actions {
+        justify-content: center;
     }
 </style>

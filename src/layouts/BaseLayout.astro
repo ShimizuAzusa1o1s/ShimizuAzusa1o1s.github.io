@@ -8,9 +8,11 @@ import { SITE } from "../site";
 interface Props {
     title?: string;
     description?: string;
+    // Let the sections span the window. Each section then adds its own container.
+    fullWidth?: boolean;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, fullWidth = false } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -28,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         />
         <script is:inline>
             // Set the theme before first paint, so the page does not flash.
@@ -42,7 +44,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </head>
     <body>
         <Header />
-        <main class="container">
+        <main class:list={{ container: !fullWidth }}>
             <slot />
         </main>
         <Footer />

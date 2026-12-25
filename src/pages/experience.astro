@@ -1,8 +1,10 @@
 ---
 // Experience page: one timeline for each kind of position.
-import { getCollection, type CollectionEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHead from "../components/SectionHead.astro";
 import Timeline from "../components/Timeline.astro";
+import { getExperience } from "../lib/content";
 
 type Kind = CollectionEntry<"experience">["data"]["kind"];
 
@@ -14,10 +16,7 @@ const GROUPS: readonly { kind: Kind; title: string }[] = [
     { kind: "leadership", title: "Leadership" },
 ];
 
-// Start dates use "YYYY-MM", so a string compare sorts them by time.
-const entries = (await getCollection("experience")).sort((a, b) =>
-    b.data.start.localeCompare(a.data.start),
-);
+const entries = await getExperience();
 const groups = GROUPS.map((group) => ({
     ...group,
     entries: entries.filter((entry) => entry.data.kind === group.kind),
@@ -26,15 +25,23 @@ const groups = GROUPS.map((group) => ({
 
 <BaseLayout title="Experience" description="Education, work, and research positions.">
     <div class="page">
-        <header class="page-header">
-            <h1>Experience</h1>
-            <p class="muted">Education, work, and research positions, newest first.</p>
-        </header>
+        <SectionHead
+            level="h1"
+            title="Experience"
+            lead="Education, work, and research positions, newest first."
+        />
         {groups.map((group) => (
-            <section class="section">
-                <h2>{group.title}</h2>
+            <section class="split group">
+                <h2 class="caps">{group.title}</h2>
                 <Timeline entries={group.entries} />
             </section>
         ))}
     </div>
 </BaseLayout>
+
+<style>
+    .group {
+        padding-top: var(--space-12);
+        border-top: 1px solid var(--border);
+    }
+</style>

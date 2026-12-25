@@ -1,0 +1,118 @@
+---
+// Line drawing on top of a project card. Each motif shows what the project does, and a
+// project without a motif gets a plain dot grid.
+interface Props {
+    id: string;
+}
+
+const { id } = Astro.props;
+
+const WIDTH = 400;
+const HEIGHT = 240;
+
+// Danmaku game: a fan of bullets that spreads from the enemy to the player.
+const bullets = Array.from({ length: 7 }, (_, ring) =>
+    Array.from({ length: 9 }, (_, i) => {
+        const angle = (Math.PI * (i + 1)) / 10;
+        const radius = 34 + ring * 27;
+        return {
+            x: WIDTH / 2 + radius * Math.cos(angle),
+            y: 28 + radius * Math.sin(angle),
+        };
+    }),
+)
+    .flat()
+    .filter(({ y }) => y < HEIGHT - 12);
+
+// 6 Nimmt!: four rows of cards, where the sixth card of a row takes the row.
+const ROW_LENGTHS = [3, 5, 2, 4];
+const cards = ROW_LENGTHS.flatMap((length, row) =>
+    Array.from({ length: 6 }, (_, column) => ({
+        x: 101 + column * 34,
+        y: 26 + row * 49,
+        isPlaced: column < length,
+        isLast: column === length - 1,
+    })),
+);
+
+const dots = Array.from({ length: 9 * 15 }, (_, i) => ({
+    x: 25 + (i % 15) * 25,
+    y: 20 + Math.floor(i / 15) * 25,
+}));
+---
+
+<svg class="cover" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
+    {id === "2023pd-final-project" ? (
+        <>
+            <rect class="solid" x="190" y="12" width="20" height="20" />
+            {bullets.map(({ x, y }) => (
+                <circle class="line" cx={x} cy={y} r="4" />
+            ))}
+            <rect class="solid" x="338" y="196" width="14" height="14" />
+            <rect class="line" x="330" y="188" width="30" height="30" />
+        </>
+    ) : id === "6-nimmt-agent" ? (
+        cards.map(({ x, y, isPlaced, isLast }) => (
+            <rect
+                class={isLast ? "solid" : isPlaced ? "line" : "empty"}
+                x={x}
+                y={y}
+                width="28"
+                height="40"
+                rx="2"
+            />
+        ))
+    ) : id === "personal-website" ? (
+        <>
+            <rect class="line" x="70" y="32" width="260" height="176" />
+            <path class="line" d="M70 56h260M82 44h28M262 44h14M284 44h14M306 44h14" />
+            <path class="heavy" d="M90 84h84M90 100h56" />
+            <path class="line" d="M90 118h92M90 128h76" />
+            <rect class="solid" x="90" y="140" width="34" height="12" />
+            <rect class="line" x="214" y="76" width="96" height="76" />
+            <path
+                class="line"
+                d="M90 172h64v22H90zM168 172h64v22h-64zM246 172h64v22h-64z"
+            />
+        </>
+    ) : (
+        dots.map(({ x, y }) => <circle class="dot" cx={x} cy={y} r="1.5" />)
+    )}
+</svg>
+
+<style>
+    .cover {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: var(--surface-muted);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .line,
+    .empty,
+    .heavy {
+        fill: none;
+        stroke: var(--border-strong);
+        stroke-width: 1.5;
+    }
+
+    .empty {
+        stroke: var(--border-strong);
+        stroke-dasharray: 3 4;
+        opacity: 0.5;
+    }
+
+    .heavy {
+        stroke: var(--accent);
+        stroke-width: 8;
+    }
+
+    .solid {
+        fill: var(--accent);
+    }
+
+    .dot {
+        fill: var(--border-strong);
+    }
+</style>

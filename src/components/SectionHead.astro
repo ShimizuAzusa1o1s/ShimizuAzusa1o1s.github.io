@@ -1,0 +1,43 @@
+---
+// Large uppercase title with the accent bar and an optional lead paragraph.
+interface Props {
+    title: string;
+    lead?: string;
+    // Use "h1" for the title of a page and "h2" for a section of a page.
+    level?: "h1" | "h2";
+}
+
+const { title, lead, level: Heading = "h2" } = Astro.props;
+---
+
+<header class="section-head">
+    <slot name="before" />
+    <Heading class="title caps">{title}</Heading>
+    <div class="bar" aria-hidden="true"></div>
+    {lead && <p class="muted lead">{lead}</p>}
+    <slot />
+</header>
+
+<style>
+    .section-head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+
+    .title {
+        font-size: clamp(36px, 5vw, 60px);
+        line-height: 1;
+    }
+
+    .bar {
+        width: 96px;
+        height: 4px;
+        background: var(--accent);
+    }
+
+    .lead {
+        max-width: 420px;
+    }
+</style>

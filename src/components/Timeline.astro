@@ -1,27 +1,30 @@
 ---
-// Vertical timeline of positions, newest first, with a dot for each entry.
+// Vertical timeline of positions, newest first, with a square marker for each entry.
 import type { CollectionEntry } from "astro:content";
+import { formatPeriod } from "../lib/content";
 
 interface Props {
     entries: readonly CollectionEntry<"experience">[];
+    // Leave out the highlights, for the short version on the home page.
+    compact?: boolean;
 }
 
-const { entries } = Astro.props;
+const { entries, compact = false } = Astro.props;
 ---
 
 <ol class="timeline">
     {entries.map(({ data }) => (
         <li class="entry">
-            <span class="dot" aria-hidden="true" />
+            <span class="marker" aria-hidden="true" />
             <div class="content">
-                <p class="small muted">
-                    {data.period ?? `${data.start} – ${data.end ?? "Present"}`}
-                    {data.location && <span> · {data.location}</span>}
+                <p class="mono muted">
+                    {formatPeriod(data)}
+                    {data.location && <span> // {data.location}</span>}
                 </p>
-                <h3>{data.role}</h3>
-                <p>{data.organization}</p>
-                {data.highlights.length > 0 && (
-                    <ul class="highlights muted">
+                <h3 class="role">{data.role}</h3>
+                <p class="muted">{data.organization}</p>
+                {!compact && data.highlights.length > 0 && (
+                    <ul class="highlights">
                         {data.highlights.map((item) => (
                             <li>{item}</li>
                         ))}
@@ -38,15 +41,14 @@ const { entries } = Astro.props;
         margin: 0;
         padding: 0;
         list-style: none;
-        max-width: var(--measure);
     }
 
-    /* One hairline runs behind all dots. */
+    /* One hairline runs behind all markers. */
     .timeline::before {
         content: "";
         position: absolute;
-        top: var(--space-2);
-        bottom: var(--space-2);
+        top: var(--space-1);
+        bottom: 0;
         left: 4px;
         width: 1px;
         background: var(--border);
@@ -56,20 +58,23 @@ const { entries } = Astro.props;
         position: relative;
         display: grid;
         grid-template-columns: 9px 1fr;
-        gap: var(--space-4);
-        padding-bottom: var(--space-6);
+        gap: var(--space-6);
+        padding-bottom: var(--space-8);
     }
 
-    .dot {
+    .entry:last-child {
+        padding-bottom: 0;
+    }
+
+    .marker {
         width: 9px;
         height: 9px;
-        margin-top: 6px;
+        margin-top: 3px;
         background: var(--bg);
         border: 1px solid var(--border-strong);
-        border-radius: var(--radius-full);
     }
 
-    .entry:first-child .dot {
+    .entry:first-child .marker {
         background: var(--accent);
         border-color: var(--accent);
     }
@@ -77,11 +82,20 @@ const { entries } = Astro.props;
     .content {
         display: flex;
         flex-direction: column;
-        gap: var(--space-1);
+        gap: var(--space-2);
+        max-width: 720px;
+    }
+
+    .role {
+        font-size: 22px;
+        line-height: 28px;
     }
 
     .highlights {
-        margin: var(--space-1) 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        margin: var(--space-2) 0 0;
         padding-left: var(--space-4);
     }
 </style>

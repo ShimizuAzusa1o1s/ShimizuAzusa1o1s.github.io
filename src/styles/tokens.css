@@ -18,7 +18,8 @@
     --success: #15803d;
     --shadow-overlay: 0 4px 16px rgba(15, 23, 42, 0.08);
 
-    --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* Redesign demo: Space Grotesk replaces Inter. design-system/ still says Inter. */
+    --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
     --space-1: 4px;
@@ -28,6 +29,9 @@
     --space-6: 24px;
     --space-8: 32px;
     --space-12: 48px;
+    /* Redesign demo: two larger steps for the full-width home sections. */
+    --space-16: 64px;
+    --space-24: 96px;
 
     --radius-sm: 4px;
     --radius-md: 6px;
@@ -35,7 +39,8 @@
 
     /* About 640px at body size keeps lines between 60 and 75 characters. */
     --measure: 640px;
-    --page-width: 960px;
+    --page-width: 1280px;
+    --header-height: 64px;
 }
 
 /* The theme script sets data-theme before first paint, so dark tokens live here once. */

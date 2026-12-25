@@ -1,0 +1,70 @@
+---
+// One row of a note list: large title, metadata on the right, and an excerpt.
+interface Props {
+    title: string;
+    href: string;
+    meta: string;
+    description: string;
+    tags?: readonly string[];
+}
+
+const { title, href, meta, description, tags = [] } = Astro.props;
+---
+
+<li class="row">
+    <div class="top">
+        <h3>
+            <a class="title" href={href}>
+                {title}
+            </a>
+        </h3>
+        <span class="mono muted">{meta}</span>
+    </div>
+    <p class="muted description">{description}</p>
+    {tags.length > 0 && (
+        <ul class="tags">
+            {tags.map((tag) => (
+                <li>
+                    <a class="tag label" href={`/notes/tags/${tag}/`}>
+                        {tag}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    )}
+</li>
+
+<style>
+    .row {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        padding: var(--space-6) 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .row:hover {
+        border-bottom-color: var(--border-strong);
+    }
+
+    .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-1) var(--space-6);
+    }
+
+    .title {
+        text-decoration: none;
+    }
+
+    .title:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+    }
+
+    .description {
+        max-width: var(--measure);
+    }
+</style>

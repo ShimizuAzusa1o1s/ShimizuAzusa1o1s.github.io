@@ -1,0 +1,14 @@
+---
+// Note-list row that links to the CSES series and shows the solved count.
+import EntryRow from "./EntryRow.astro";
+import { getCsesProgress } from "../lib/content";
+
+const { solved, total } = await getCsesProgress();
+---
+
+<EntryRow
+    title="CSES Problem Set"
+    href="/notes/cses/"
+    meta={`SERIES // ${solved} OF ${total} SOLVED`}
+    description="Solution notes for the CSES competitive programming problems."
+/>
