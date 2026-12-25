@@ -20,10 +20,10 @@
   highlights:
       - Transferred from the Department of Information Management in 2025.
       - "GPA: 4.08 / 4.30"
-      - "Relevant coursework: Machine Learning (graduate level), Foundations of Artificial
-        Intelligence, Linear Algebra, Calculus (I)–(IV), Statistics, Operations Research"
-      - "Fall 2026 (in progress): Diffusion Models and Their Application, Multimodal
-        Artificial Intelligence, Applied Deep Learning"
+      - "Relevant Coursework: Machine Learning, Diffusion Models and Their Application,
+        Multimodal Artificial Intelligence, Applied Deep Learning, Foundations of
+        Artificial Intelligence, Linear Algebra, Calculus (I)–(IV), Statistics, Operations
+        Research"
 
 - id: salm-lab
   kind: research
@@ -40,13 +40,9 @@
   end: "2026-06"
   location: Taipei, Taiwan
   highlights:
-      - "Project: side-channel analysis of AMD SEV-SNP confidential VMs."
-      - Investigated whether the fsync patterns of a confidential VM can leak information
-        to a malicious hypervisor through host-side I/O metadata.
-      - Built the SEV-SNP experiment environment by resolving QEMU launch and firmware
-        compatibility issues.
-      - Traced host-side VFS fsync events with bpftrace and analyzed system logs to
-        characterize guest activity.
+      - Side-channel Analysis of AMD SEV-SNP Confidential VMs (Project Research)
+      - Traced host-side fsync events to investigate whether the I/O patterns of a
+        confidential VM leak information to a malicious hypervisor.
 
 - id: pdao
   kind: leadership
