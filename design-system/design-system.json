@@ -12,10 +12,10 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-06T02:15:00Z",
+    "at": "2026-12-26T00:00:00Z",
     "by": "Azusa",
-    "note": "Added font roles (Inter for text, LaTeX for math, JetBrains Mono for code), a mono family, Code type styles, and code block rules.",
-    "via": "Claude chat"
+    "note": "Version 4: Space Grotesk replaces Inter, headings are larger, cards are square, and terminal-style labels and page layouts are added. The colors stay the same.",
+    "via": "Claude Code"
   },
   "layout": "files",
   "libraries": [],

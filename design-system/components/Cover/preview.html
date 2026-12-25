@@ -3,7 +3,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
   html, body { margin: 0; height: 100%; }
   body { background: var(--bg); font-family: var(--font-sans); }
@@ -14,9 +14,8 @@
   .strong { fill: var(--border-strong); }
   .hair { fill: var(--border); }
   .dot { fill: var(--ink-muted); }
-  .tile { rx: var(--radius-md); ry: var(--radius-md); }
   .text { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
-  .name { margin: 0; color: var(--ink); font-size: 88px; line-height: 0.95; font-weight: 600; letter-spacing: -0.03em; }
+  .name { margin: 0; color: var(--ink); font-size: 88px; line-height: 0.9; font-weight: 700; letter-spacing: -0.05em; text-transform: uppercase; }
   .tag { margin: 8px 0 0; color: var(--ink-muted); font-size: 14px; line-height: 20px; }
 </style>
 </head>
@@ -27,7 +26,7 @@
       blocks: ink 192x240 slab, accent-hover 160x144, border-strong 48x192 bleeding right, border 96x56 tint
       arrangement: one tall slab bleeding off the top with satellites, all right of x=480
       pattern: dot grid at space-4 pitch; "precise, 4px grid, borders not shadows" picks the technical dot row
-      scales: space-4 (16) pitch, space-6 (24) and space-8 (32) gaps, radius-md corners
+      scales: space-4 (16) pitch, space-6 (24) and space-8 (32) gaps, square corners
     -->
     <rect class="hair tile" x="528" y="32" width="96" height="56"/>
     <rect class="acc tile" x="528" y="112" width="144" height="144"/>

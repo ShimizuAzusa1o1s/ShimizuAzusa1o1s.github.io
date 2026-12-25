@@ -40,35 +40,53 @@ The font tells the reader what kind of symbol it is. Each kind has one font, and
 
 | Role | Font | Examples |
 | --- | --- | --- |
-| Text | **Inter**, weights 400, 500, 600 | Prose, headings, labels |
+| Text | **Space Grotesk**, weights 400, 500, 600, 700 | Prose, headings, buttons |
 | Math | LaTeX, typeset by KaTeX or MathJax | $O(n + m)$, $\pi[i]$, $g(x)$ |
-| Code | **JetBrains Mono**, weights 400 and 600 | `pi[k - 1]`, `kmp_search`, `True` |
+| Code and system labels | **JetBrains Mono**, weights 400 and 600 | `pi[k - 1]`, `kmp_search`, dates, tags |
 
-Load Inter and JetBrains Mono from Google Fonts. The `sans` and `mono` families in the tokens name the fallbacks.
+Load Space Grotesk and JetBrains Mono from Google Fonts. The `sans` and `mono` families in the tokens name the fallbacks.
 
 - Set every identifier, expression, value, and string that comes from code in the code font. This applies in prose, tables, labels, and diagrams.
 - Set every variable and formula from mathematics in LaTeX, as the Math notation section says.
-- Do not set a code symbol in Inter, or a math symbol in the code font. When one idea exists in both forms, use the form the reader sees nearby. For example, write `pi[i]` next to Python code and $\pi[i]$ next to a definition.
+- Do not set a code symbol in Space Grotesk, or a math symbol in the code font. When one idea exists in both forms, use the form the reader sees nearby. For example, write `pi[i]` next to Python code and $\pi[i]$ next to a definition.
 
 | Style | Size / line | Weight | Use |
 | --- | --- | --- | --- |
-| `display` | 40 / 48 | 600 | Hero, slide title, poster headline |
-| `h1` | 30 / 38 | 600 | Page and document title |
-| `h2` | 22 / 30 | 600 | Section heading |
-| `h3` | 17 / 26 | 600 | Subsection and card title |
-| `body` | 15 / 24 | 400 | Default text |
-| `small` | 13 / 20 | 400 | Captions, helper text, dense tables |
-| `label` | 12 / 16 | 500 | Form labels, tags, compact buttons |
+| `display` | 60 to 112 / 0.9 | 700 | Name in the hero |
+| `h1` | 36 to 60 / 1.05 | 700 | Page title, home section title |
+| `h2` | 36 / 40 | 700 | Section heading on a subpage |
+| `h3` | 24 / 30 | 700 | Card and row title |
+| `prose-h2` | 26 / 32 | 700 | Section heading in a note |
+| `prose-h3` | 19 / 26 | 700 | Subsection heading in a note |
+| `lead` | 18 / 30 | 400 | Introduction text |
+| `body` | 16 / 26 | 400 | Default text |
+| `small` | 14 / 20 | 400 | Captions, buttons, navigation |
+| `table` | 13 / 20 | 400 | Table cells in a note |
+| `label` | 12 / 16 | 400 | Dates, tags, system labels, in the code font |
+
+`display` and `h1` grow with the window width between the two sizes.
 
 Rules:
 
-- Use weight to build hierarchy, not color. Headings are 600 and text is 400.
+- Use size and weight to build hierarchy, not color. Headings are 700 and text is 400.
+- Set headings with tight letter spacing, from -0.03em to -0.05em.
+- Set section titles, buttons, and navigation links in uppercase. Keep the case of note titles, project titles, and position titles, because their case carries meaning.
+- Skill group titles and timeline titles may use 20 to 22px, because they sit in dense lists.
 - Keep reading lines between 60 and 75 characters, about 640px at `body`.
 - Do not use italics or underlines for emphasis in UI. Use 500 weight. Underline links only.
 
+### Terminal style
+
+The site uses a few terminal cues. They give it a voice, so keep them short and few.
+
+- Join the words of a label with an underscore, such as `TECH_STACK` or `CSES_ALL`. Use this for section titles on the home page and for system labels only.
+- Separate two pieces of metadata with `//`, such as `2026-12 – Present // Taipei, Taiwan`.
+- Show real data in system panels. Do not invent numbers, such as a CPU load.
+- Animate only the hero cursor and the status dot. Stop both when the reader prefers reduced motion.
+
 ### Slides
 
-Slides use their own scale on a 1920×1080 canvas. The weights and letter spacing match the screen scale.
+Slides use their own scale on a 1920×1080 canvas.
 
 | Style | Size / line | Weight | Use |
 | --- | --- | --- | --- |
@@ -103,28 +121,36 @@ Write all math notation in LaTeX. Do not build formulas from Unicode symbols suc
 
 ## Spacing and layout
 
-The scale is a 4px grid: `space-1` 4, `space-2` 8, `space-3` 12, `space-4` 16, `space-6` 24, `space-8` 32, `space-12` 48.
+The scale is a 4px grid: `space-1` 4, `space-2` 8, `space-3` 12, `space-4` 16, `space-6` 24, `space-8` 32, `space-12` 48, `space-16` 64, `space-24` 96.
 
-- Pad cards with `space-4`. Separate cards with `space-6`.
-- Separate page sections with `space-8` or `space-12`.
-- Use `space-12` as the page margin on wide screens. Slides use 128px margins instead, as the Slides rules say.
-- Align content to a single left edge. Center only hero text and empty states.
+- Pad cards with `space-6`. Separate cards with `space-6`.
+- Limit the page width to 1280px. Use `space-4` as the page margin, and `space-8` from 1024px up. Slides use 128px margins instead, as the Slides rules say.
+- On the home page, let each section span the window. Give it `space-24` of vertical padding and a `border` line on top.
+- On a subpage, separate sections with `space-16`.
+- From 860px up, use a split layout with a 4:8 column ratio. Put the title or the metadata on the left and the content on the right.
+- Align content to a single left edge. Center only the contact section, "view all" buttons, and empty states.
 
 ## Shape
 
-- `radius-md` (6px) for buttons, inputs, cards, and panels.
+- Square corners for cards, panels, avatars, and timeline markers.
+- `radius-md` (6px) for buttons, inputs, and code cells.
 - `radius-sm` (4px) for tags, checkboxes, and small inline controls.
-- `radius-full` for avatars and status dots only.
+- `radius-full` for status badges and status dots only.
 
 ## Components (guidance)
 
-The system has no coded components yet. Build controls from tokens as follows.
+The website implements these components in `src/components/`. Build other controls from tokens as follows.
 
-- **Primary button.** `accent` fill, `accent-ink` text, `radius-md`, padding `space-3` × `space-4`, `label` or `body` at 500. Hover uses `accent-hover`.
+- **Section title.** Uppercase `h1` style, then a 96 × 4px `accent` bar, then an optional `ink-muted` lead.
+- **Hero.** Status badge, `display` name with a cursor in `border-strong`, `lead` text, and one primary button. Slate lines in `border` cross the background.
+- **System panel.** `surface` fill with a `border` outline and an `accent` bracket in each corner. It holds `label` text and 4px progress bars.
+- **Project cover.** A line drawing on `surface-muted`, with `border-strong` lines and a few `accent` fills. It shows what the project does.
+- **Row.** `h3` title on the left, `label` metadata on the right, an excerpt below, and a `border` line under the row.
+- **Primary button.** `accent` fill, `accent-ink` text, `radius-md`, padding 10px × `space-6`, uppercase `small` text at 500. Hover uses `accent-hover`.
 - **Secondary button.** `surface` fill, 1px `border-strong` edge, `ink` text.
 - **Ghost button.** No fill or edge. `ink-muted` text that turns `ink` on hover, with a `surface-muted` fill.
 - **Input.** `surface` fill, 1px `border-strong` edge, `radius-md`, `ink` text, `ink-muted` placeholder. An invalid input uses a `danger` edge and a `danger` message below it.
-- **Card.** `surface` fill, 1px `border` edge, `radius-md`, `space-4` padding. No shadow.
+- **Card.** `surface` fill, 1px `border` edge, square corners, `space-6` padding. Hover uses a `border-strong` edge. No shadow.
 - **Table.** `small` or `body` text, `surface-muted` header row, `border` lines between rows only.
 - **Focus.** A 2px `focus` outline with a 2px offset on every interactive element.
 
@@ -132,7 +158,7 @@ The system has no coded components yet. Build controls from tokens as follows.
 
 - Use outline icons with a 1.5px stroke on a 24px grid, such as Lucide.
 - Draw icons in `ink-muted`. Use `ink` when the icon is the only label, and `accent-ink` on accent fills.
-- Size icons at 16px next to `small` or `label` text and at 20px next to `body` text.
+- Size icons at 16px next to `small` or `label` text and at 20px next to `body` text. Use 32px in a field-of-study tile.
 - Do not use emoji or filled illustration icons in UI.
 
 ## Voice

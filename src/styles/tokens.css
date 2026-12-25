@@ -1,4 +1,4 @@
-/* Azusa Minimal tokens, copied from design-system/tokens.json (version 3). */
+/* Azusa Minimal tokens, copied from design-system/tokens.json (version 4). */
 
 :root {
     color-scheme: light;
@@ -18,7 +18,6 @@
     --success: #15803d;
     --shadow-overlay: 0 4px 16px rgba(15, 23, 42, 0.08);
 
-    /* Redesign demo: Space Grotesk replaces Inter. design-system/ still says Inter. */
     --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
@@ -29,7 +28,6 @@
     --space-6: 24px;
     --space-8: 32px;
     --space-12: 48px;
-    /* Redesign demo: two larger steps for the full-width home sections. */
     --space-16: 64px;
     --space-24: 96px;
 
