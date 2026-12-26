@@ -1,6 +1,7 @@
 ---
 // Projects page: a grid of all project cards.
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageQuote from "../../components/PageQuote.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import SectionHead from "../../components/SectionHead.astro";
 import { getProjects } from "../../lib/content";
@@ -10,7 +11,13 @@ const projects = await getProjects();
 
 <BaseLayout title="Projects" description="Projects with source and demo links.">
     <div class="page">
-        <SectionHead level="h1" title="Projects" lead="Projects, newest first." />
+        <SectionHead level="h1" title="Projects">
+            {/* Message to the linux-kernel mailing list, 2000-08-25. */}
+            <PageQuote
+                text="Talk is cheap. Show me the code."
+                author="Linus Torvalds"
+            />
+        </SectionHead>
         <div class="grid">
             {projects.map((project) => (
                 <ProjectCard project={project} />

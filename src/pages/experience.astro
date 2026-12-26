@@ -2,6 +2,7 @@
 // Experience page: one timeline for each kind of position.
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageQuote from "../components/PageQuote.astro";
 import SectionHead from "../components/SectionHead.astro";
 import Timeline from "../components/Timeline.astro";
 import { getExperience } from "../lib/content";
@@ -25,11 +26,13 @@ const groups = GROUPS.map((group) => ({
 
 <BaseLayout title="Experience" description="Education, work, and research positions.">
     <div class="page">
-        <SectionHead
-            level="h1"
-            title="Experience"
-            lead="Education, work, and research positions, newest first."
-        />
+        <SectionHead level="h1" title="Experience">
+            {/* Last line of "Computing Machinery and Intelligence", 1950. */}
+            <PageQuote
+                text="We can only see a short distance ahead, but we can see plenty there that needs to be done."
+                author="Alan Turing"
+            />
+        </SectionHead>
         {groups.map((group) => (
             <section class="split group">
                 <h2 class="caps">{group.title}</h2>

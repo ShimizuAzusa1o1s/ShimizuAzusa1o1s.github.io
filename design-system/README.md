@@ -142,6 +142,7 @@ The scale is a 4px grid: `space-1` 4, `space-2` 8, `space-3` 12, `space-4` 16, `
 The website implements these components in `src/components/`. Build other controls from tokens as follows.
 
 - **Section title.** Uppercase `h1` style, then a 96 × 4px `accent` bar, then an optional `ink-muted` lead.
+- **Page quote.** `body` text in `ink-muted` under a page title, then the author as a `label` after `//`. Check the wording and the author against a source first.
 - **Hero.** Status badge, `display` name with a cursor in `border-strong`, `lead` text, and one primary button. Slate lines in `border` cross the background.
 - **System panel.** `surface` fill with a `border` outline and an `accent` bracket in each corner. It holds `label` text and 4px progress bars.
 - **Project cover.** A line drawing on `surface-muted`, with `border-strong` lines and a few `accent` fills. It shows what the project does.

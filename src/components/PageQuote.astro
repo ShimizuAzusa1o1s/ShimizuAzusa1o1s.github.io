@@ -1,0 +1,29 @@
+---
+// Quote under a page title, with its author as a terminal-style label.
+interface Props {
+    text: string;
+    author: string;
+}
+
+const { text, author } = Astro.props;
+---
+
+<figure class="quote">
+    <blockquote class="text muted">“{text}”</blockquote>
+    <figcaption class="mono muted">// {author}</figcaption>
+</figure>
+
+<style>
+    .quote {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        max-width: 480px;
+        margin: 0;
+    }
+
+    .text {
+        margin: 0;
+        text-wrap: pretty;
+    }
+</style>

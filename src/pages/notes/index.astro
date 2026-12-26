@@ -3,6 +3,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CsesRow from "../../components/CsesRow.astro";
 import NoteList from "../../components/NoteList.astro";
+import PageQuote from "../../components/PageQuote.astro";
 import SectionHead from "../../components/SectionHead.astro";
 import { countTags, getPublishedNotes } from "../../lib/content";
 
@@ -15,11 +16,12 @@ const tags = countTags(notes);
     description="Programming notes on algorithms, systems, and ML."
 >
     <div class="page">
-        <SectionHead
-            level="h1"
-            title="Notes"
-            lead="Programming notes, newest first, and one series on CSES problems."
-        >
+        <SectionHead level="h1" title="Notes">
+            {/* Cited in his Quanta Magazine interview, 2022-05-17. */}
+            <PageQuote
+                text="If you're thinking without writing, you only think you're thinking."
+                author="Leslie Lamport"
+            />
             {tags.length > 0 && (
                 <ul class="tags" aria-label="Tags">
                     {tags.map(([tag, count]) => (
